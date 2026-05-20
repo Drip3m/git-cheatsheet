@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Cheatsheet — Premium Printable Reference ($3)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    color: #e6edf3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+  .card {
+    background: #1c2333;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .icon-big { font-size: 64px; margin-bottom: 8px; }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #f0c040, #f0883e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .tagline {
+    color: #8b949e;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .features li {
+    list-style: none;
+    font-size: 14px;
+    padding: 6px 0 6px 24px;
+    position: relative;
+    color: #c9d1d9;
+  }
+  .features li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #f0c040;
+  }
+  .price {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 8px 0 16px;
+    color: #e6edf3;
+  }
+  .price small { font-size: 20px; color: #8b949e; font-weight: 400; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #f0c040, #e85d04);
+    color: #0d1117;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 48px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(240,192,64,0.25);
+  }
+  .btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 30px rgba(240,192,64,0.4);
+  }
+  .btn:active { transform: scale(0.97); }
+  .note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #484f58;
+  }
+  .preview {
+    margin-top: 28px;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .preview img { width: 100%; display: block; }
+  .footer {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #484f58;
+    text-align: center;
+  }
+  .footer a { color: #58a6ff; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  @media (max-width: 500px) {
+    .card { padding: 32px 20px; }
+    .features { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+    .price { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="icon-big">⎇</div>
+  <h1>Git Cheatsheet</h1>
+  <p class="tagline">Premium Printable Reference Card</p>
+
+  <ul class="features">
+    <li>Dark theme &amp; color-coded</li>
+    <li>Two-column poster layout</li>
+    <li>Print-optimized (letter)</li>
+    <li>Basic commands &amp; branching</li>
+    <li>Merging, rebasing, stashing</li>
+    <li>Undoing changes &amp; remotes</li>
+    <li>Useful aliases included</li>
+    <li>Git Flow reference</li>
+  </ul>
+
+  <div class="price">$3 <small>USD</small></div>
+
+  <a class="btn" href="https://paypal.me/quisware/3" target="_blank" rel="noopener">
+    ❤️ Buy Now — PayPal
+  </a>
+
+  <p class="note">Instant download after payment · Print-ready PDF</p>
+
+  <div class="preview" style="background:#0d1117; padding:16px; text-align:left; font-family:monospace; font-size:11px; line-height:1.6; color:#8b949e;">
+    <div style="color:#f0c040; font-size:16px; font-weight:700; margin-bottom:8px;">⎇ Git Cheatsheet</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div><span style="color:#58d6f4;">git init</span><br><span style="color:#3fb950;">git add .</span><br><span style="color:#f0883e;">git commit -m</span><br><span style="color:#bc8cff;">git branch</span></div>
+      <div><span style="color:#56d4dd;">git merge</span><br><span style="color:#f85149;">git rebase</span><br><span style="color:#ff7b9c;">git stash</span><br><span style="color:#58a6ff;">git push</span></div>
+    </div>
+    <div style="margin-top:10px; border-top:1px solid #30363d; padding-top:8px; color:#484f58;">color-coded · two-column · print ready</div>
+  </div>
+</div>
+
+<div class="footer">
+  <a href="https://github.com/quisware/git-cheatsheet">View on GitHub</a> &nbsp;·&nbsp; Built with ❤️
+</div>
+
+</body>
+</html>

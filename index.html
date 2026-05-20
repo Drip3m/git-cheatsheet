@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git Cheatsheet — Premium Reference</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent-rose: #ff7b9c;
+    --accent-gold: #f0c040;
+    --accent-cyan: #58d6f4;
+    --accent-green: #3fb950;
+    --accent-purple: #bc8cff;
+    --accent-orange: #f0883e;
+    --accent-red: #f85149;
+    --accent-blue: #58a6ff;
+    --accent-teal: #56d4dd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { margin: 0.5in; size: letter landscape; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 32px;
+  }
+
+  /* ----- HEADER ----- */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--accent-gold);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  .header .sub span { color: var(--accent-cyan); }
+
+  /* ----- GRID ----- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ----- SECTION CARDS ----- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px 16px;
+    break-inside: avoid;
+  }
+  .card h2 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2 .icon { font-size: 16px; }
+
+  /* color-coded section headers */
+  .card.basic h2       { color: var(--accent-cyan);   border-color: var(--accent-cyan); }
+  .card.branch h2      { color: var(--accent-purple); border-color: var(--accent-purple); }
+  .card.merge h2       { color: var(--accent-green);  border-color: var(--accent-green); }
+  .card.stash h2       { color: var(--accent-gold);   border-color: var(--accent-gold); }
+  .card.undo h2        { color: var(--accent-red);    border-color: var(--accent-red); }
+  .card.remote h2      { color: var(--accent-teal);   border-color: var(--accent-teal); }
+  .card.alias h2       { color: var(--accent-orange); border-color: var(--accent-orange); }
+  .card.flow h2        { color: var(--accent-rose);   border-color: var(--accent-rose); }
+
+  /* ----- COMMAND TABLE ----- */
+  .cmd { width: 100%; border-collapse: collapse; }
+  .cmd tr + tr td { border-top: 1px solid rgba(48,54,61,0.5); }
+  .cmd td {
+    padding: 4px 4px 4px 0;
+    vertical-align: top;
+    font-size: 12.5px;
+  }
+  .cmd td:first-child {
+    font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 12px;
+    color: var(--accent-green);
+    white-space: nowrap;
+    width: 1%;
+    padding-right: 10px;
+    font-weight: 600;
+  }
+  .cmd td:last-child {
+    color: var(--text-dim);
+    line-height: 1.45;
+  }
+  .cmd td:last-child em { color: var(--text); font-style: normal; }
+  .cmd .hl-cyan td:first-child  { color: var(--accent-cyan); }
+  .cmd .hl-purple td:first-child { color: var(--accent-purple); }
+  .cmd .hl-gold td:first-child  { color: var(--accent-gold); }
+  .cmd .hl-red td:first-child   { color: var(--accent-red); }
+  .cmd .hl-teal td:first-child  { color: var(--accent-teal); }
+  .cmd .hl-orange td:first-child { color: var(--accent-orange); }
+  .cmd .hl-rose td:first-child  { color: var(--accent-rose); }
+
+  .cmd .note {
+    font-size: 11px;
+    color: var(--text-dim);
+    padding-top: 2px;
+    opacity: 0.7;
+  }
+
+  /* ----- MINI BADGE / TAG ----- */
+  .tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(88,166,255,0.15);
+    color: var(--accent-blue);
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .tag.danger { background: rgba(248,81,73,0.15); color: var(--accent-red); }
+  .tag.warn   { background: rgba(240,192,64,0.15);  color: var(--accent-gold); }
+
+  /* ----- RESPONSIVE ----- */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    body { padding: 16px; }
+    .header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body {
+      background: #fff !important;
+      color: #1a1a1a !important;
+      padding: 0.2in !important;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .header h1 {
+      -webkit-text-fill-color: #b8860b !important;
+      color: #b8860b !important;
+      background: none !important;
+      font-size: 22px;
+    }
+    .header .sub { color: #555 !important; }
+    .grid { gap: 10px; }
+    .card {
+      background: #f8f9fa !important;
+      border: 1px solid #ccc !important;
+      border-radius: 6px !important;
+      padding: 10px 12px !important;
+      break-inside: avoid;
+    }
+    .card h2 {
+      color: #333 !important;
+      border-bottom-color: #bbb !important;
+      font-size: 11px;
+    }
+    .card.basic h2       { color: #0077b6 !important; border-color: #0077b6 !important; }
+    .card.branch h2      { color: #5a189a !important; border-color: #5a189a !important; }
+    .card.merge h2       { color: #2d6a4f !important; border-color: #2d6a4f !important; }
+    .card.stash h2       { color: #b8860b !important; border-color: #b8860b !important; }
+    .card.undo h2        { color: #c1121f !important; border-color: #c1121f !important; }
+    .card.remote h2      { color: #006d77 !important; border-color: #006d77 !important; }
+    .card.alias h2       { color: #e85d04 !important; border-color: #e85d04 !important; }
+    .card.flow h2        { color: #9d4edd !important; border-color: #9d4edd !important; }
+    .cmd td {
+      font-size: 9.5px !important;
+      padding: 2px 2px 2px 0 !important;
+    }
+    .cmd td:first-child {
+      color: #2d6a4f !important;
+      font-size: 9px !important;
+    }
+    .cmd td:last-child { color: #444 !important; }
+    .cmd td:last-child em { color: #1a1a1a !important; }
+    .cmd tr + tr td { border-top: 1px solid #ddd !important; }
+    .cmd .hl-cyan td:first-child   { color: #0077b6 !important; }
+    .cmd .hl-purple td:first-child { color: #5a189a !important; }
+    .cmd .hl-gold td:first-child   { color: #b8860b !important; }
+    .cmd .hl-red td:first-child    { color: #c1121f !important; }
+    .cmd .hl-teal td:first-child   { color: #006d77 !important; }
+    .cmd .hl-orange td:first-child { color: #e85d04 !important; }
+    .cmd .hl-rose td:first-child   { color: #9d4edd !important; }
+    .tag { font-size: 7.5px !important; padding: 0 4px !important; }
+    .tag, .tag.danger, .tag.warn { background: #e9ecef !important; color: #333 !important; }
+    .card h2 .icon { font-size: 12px; }
+    .cmd .note { font-size: 8px !important; color: #666 !important; }
+    .footer-print { display: block !important; margin-top: 10px; text-align: center; font-size: 8px; color: #999; border-top: 1px solid #ddd; padding-top: 6px; }
+    .no-print { display: none !important; }
+  }
+  .footer-print { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>⎇ Git Cheatsheet</h1>
+  <div class="sub">Premium Reference &nbsp;·&nbsp; <span>v2.47</span> &nbsp;·&nbsp; printable</div>
+</div>
+
+<!-- ===== GRID ===== -->
+<div class="grid">
+
+  <!-- 1 — BASIC COMMANDS -->
+  <div class="card basic">
+    <h2><span class="icon">⚡</span> Getting Started</h2>
+    <table class="cmd">
+      <tr><td>git init</td><td>Create a new repository</td></tr>
+      <tr><td>git clone &lt;url&gt;</td><td>Clone a remote repo</td></tr>
+      <tr><td>git status</td><td>Show working-tree status</td></tr>
+      <tr><td>git add &lt;file&gt;</td><td>Stage changes</td></tr>
+      <tr><td>git add .</td><td>Stage all changes</td></tr>
+      <tr><td>git commit -m "msg"</td><td>Commit staged changes</td></tr>
+      <tr><td>git commit -am "msg"</td><td>Stage+commit tracked files</td></tr>
+      <tr><td>git log</td><td>View commit history</td></tr>
+      <tr><td>git log --oneline --graph</td><td>Compact graph view</td></tr>
+      <tr><td>git diff</td><td>Unstaged changes diff</td></tr>
+      <tr><td>git diff --staged</td><td>Staged changes diff</td></tr>
+      <tr><td>git show &lt;commit&gt;</td><td>Show a specific commit</td></tr>
+      <tr><td>git blame &lt;file&gt;</td><td>Line-by-line attribution</td></tr>
+      <tr><td>git shortlog -sn</td><td>Contributor commit counts</td></tr>
+    </table>
+  </div>
+
+  <!-- 2 — BRANCHING -->
+  <div class="card branch">
+    <h2><span class="icon">🌿</span> Branching</h2>
+    <table class="cmd">
+      <tr><td>git branch</td><td>List local branches <em>(* = active)</em></td></tr>
+      <tr><td>git branch &lt;name&gt;</td><td>Create a branch</td></tr>
+      <tr><td>git checkout &lt;branch&gt;</td><td>Switch to a branch</td></tr>
+      <tr><td>git switch &lt;branch&gt;</td><td>Switch (modern alternative)</td></tr>
+      <tr><td>git checkout -b &lt;name&gt;</td><td>Create + switch</td></tr>
+      <tr><td>git switch -c &lt;name&gt;</td><td>Create + switch (modern)</td></tr>
+      <tr><td>git branch -d &lt;name&gt;</td><td>Delete merged branch</td></tr>
+      <tr><td>git branch -D &lt;name&gt;</td><td>Force delete branch</td></tr>
+      <tr><td>git branch -m &lt;old&gt; &lt;new&gt;</td><td>Rename branch</td></tr>
+      <tr class="hl-purple"><td>git branch -a</td><td>List all branches (local+remote)</td></tr>
+      <tr class="hl-purple"><td>git branch -r</td><td>List remote branches</td></tr>
+      <tr class="hl-purple"><td>git branch --merged</td><td>Branches merged into HEAD</td></tr>
+      <tr class="note"><td colspan="2">💡 Use descriptive names: <em>feature/login, hotfix/1.2.3, chore/cleanup</em></td></tr>
+    </table>
+  </div>
+
+  <!-- 3 — MERGING &amp; REBASING -->
+  <div class="card merge">
+    <h2><span class="icon">🔀</span> Merging &amp; Rebasing</h2>
+    <table class="cmd">
+      <tr><td>git merge &lt;branch&gt;</td><td>Merge into current branch</td></tr>
+      <tr><td>git merge --no-ff &lt;b&gt;</td><td>Merge with no fast-forward</td></tr>
+      <tr><td>git merge --abort</td><td>Abort a conflicted merge</td></tr>
+      <tr><td>git rebase &lt;branch&gt;</td><td>Reapply commits on top</td></tr>
+      <tr><td>git rebase -i HEAD~N</td><td>Interactive rebase last N commits</td></tr>
+      <tr><td>git rebase --continue</td><td>Continue after resolving</td></tr>
+      <tr><td>git rebase --abort</td><td>Abort the rebase</td></tr>
+      <tr><td>git cherry-pick &lt;hash&gt;</td><td>Apply a specific commit</td></tr>
+      <tr class="note"><td colspan="2"><span class="tag warn">tip</span> Rebase before merging for a clean history. <em>Never rebase shared branches.</em></td></tr>
+    </table>
+  </div>
+
+  <!-- 4 — STASHING -->
+  <div class="card stash">
+    <h2><span class="icon">📦</span> Stashing</h2>
+    <table class="cmd">
+      <tr><td>git stash</td><td>Stash working changes</td></tr>
+      <tr><td>git stash push -m "msg"</td><td>Stash with message</td></tr>
+      <tr><td>git stash list</td><td>List stashes</td></tr>
+      <tr><td>git stash pop</td><td>Apply + drop top stash</td></tr>
+      <tr><td>git stash apply</td><td>Apply top stash (keep)</td></tr>
+      <tr class="hl-gold"><td>git stash apply stash@{n}</td><td>Apply specific stash</td></tr>
+      <tr><td>git stash drop stash@{n}</td><td>Drop a specific stash</td></tr>
+      <tr><td>git stash clear</td><td>Remove all stashes</td></tr>
+      <tr><td>git stash branch &lt;b&gt;</td><td>Stash → new branch</td></tr>
+      <tr class="note"><td colspan="2">💡 Stash before switching tasks: <em>git stash push -m "WIP: feature-x"</em></td></tr>
+    </table>
+  </div>
+
+  <!-- 5 — UNDOING CHANGES -->
+  <div class="card undo">
+    <h2><span class="icon">↩️</span> Undoing Changes</h2>
+    <table class="cmd">
+      <tr><td>git restore &lt;file&gt;</td><td>Discard unstaged changes</td></tr>
+      <tr><td>git restore --staged &lt;f&gt;</td><td>Unstage (keep changes)</td></tr>
+      <tr><td>git reset HEAD~1</td><td>Undo last commit, keep changes</td></tr>
+      <tr><td>git reset --hard HEAD~1</td><td>Undo last commit, discard changes</td></tr>
+      <tr class="hl-red"><td>git reset --hard HEAD</td><td>Discard all local changes</td></tr>
+      <tr><td>git revert &lt;hash&gt;</td><td>Safe undo via new commit</td></tr>
+      <tr><td>git clean -fd</td><td>Remove untracked files/dirs</td></tr>
+      <tr><td>git rm --cached &lt;file&gt;</td><td>Stop tracking (keep file)</td></tr>
+      <tr class="note"><td colspan="2"><span class="tag danger">⚠</span> <em>reset --hard</em> permanently deletes uncommitted changes</td></tr>
+    </table>
+  </div>
+
+  <!-- 6 — REMOTES &amp; SYNCING -->
+  <div class="card remote">
+    <h2><span class="icon">🌐</span> Remotes &amp; Syncing</h2>
+    <table class="cmd">
+      <tr><td>git remote -v</td><td>Show remote URLs</td></tr>
+      <tr><td>git remote add &lt;n&gt; &lt;url&gt;</td><td>Add remote</td></tr>
+      <tr><td>git remote rm &lt;name&gt;</td><td>Remove remote</td></tr>
+      <tr><td>git fetch &lt;remote&gt;</td><td>Fetch without merging</td></tr>
+      <tr><td>git pull</td><td>Fetch + merge</td></tr>
+      <tr><td>git pull --rebase</td><td>Fetch + rebase (cleaner)</td></tr>
+      <tr><td>git push</td><td>Push to upstream</td></tr>
+      <tr><td>git push -u origin &lt;b&gt;</td><td>Push + set upstream</td></tr>
+      <tr><td>git push --force</td><td>Force push <span class="tag danger">careful</span></td></tr>
+      <tr><td>git push --delete origin &lt;b&gt;</td><td>Delete remote branch</td></tr>
+      <tr class="hl-teal"><td>git push --tags</td><td>Push tags to remote</td></tr>
+      <tr class="hl-teal"><td>git remote prune origin</td><td>Clean stale remote refs</td></tr>
+    </table>
+  </div>
+
+  <!-- 7 — USEFUL ALIASES -->
+  <div class="card alias">
+    <h2><span class="icon">⚙️</span> Useful Aliases</h2>
+    <table class="cmd">
+      <tr><td>git config --global alias.lg "log --oneline --graph --decorate --all"</td><td></td></tr>
+      <tr><td>git config --global alias.st "status -sb"</td><td></td></tr>
+      <tr><td>git config --global alias.ci "commit"</td><td></td></tr>
+      <tr><td>git config --global alias.co "checkout"</td><td></td></tr>
+      <tr><td>git config --global alias.br "branch"</td><td></td></tr>
+      <tr><td>git config --global alias.df "diff --word-diff"</td><td></td></tr>
+      <tr><td>git config --global alias.unstage "reset HEAD --"</td><td></td></tr>
+      <tr><td>git config --global alias.last "log -1 HEAD"</td><td></td></tr>
+      <tr><td>git config --global alias.undo "reset --soft HEAD~1"</td><td></td></tr>
+      <tr><td>git config --global alias.amend "commit --amend --no-edit"</td><td></td></tr>
+      <tr class="note"><td colspan="2">💡 Add these to <em>~/.gitconfig</em> or use <em>git config --global</em></td></tr>
+    </table>
+  </div>
+
+  <!-- 8 — GIT FLOW -->
+  <div class="card flow">
+    <h2><span class="icon">🌊</span> Git Flow</h2>
+    <table class="cmd">
+      <tr><td>main</td><td>Production-ready code <span class="tag">stable</span></td></tr>
+      <tr><td>develop</td><td>Integration branch for features</td></tr>
+      <tr><td>feature/*</td><td>New features (branch from <em>develop</em>)</td></tr>
+      <tr><td>release/*</td><td>Release preparation (from <em>develop</em> → <em>main</em>)</td></tr>
+      <tr><td>hotfix/*</td><td>Urgent fixes (from <em>main</em> → <em>main</em> + <em>develop</em>)</td></tr>
+      <tr class="hl-rose"><td>git flow init</td><td>Init git-flow in repo</td></tr>
+      <tr class="hl-rose"><td>git flow feature start &lt;x&gt;</td><td>Start a feature branch</td></tr>
+      <tr class="hl-rose"><td>git flow feature finish &lt;x&gt;</td><td>Finish + merge feature</td></tr>
+      <tr class="hl-rose"><td>git flow release start &lt;v&gt;</td><td>Start a release</td></tr>
+      <tr class="hl-rose"><td>git flow hotfix start &lt;v&gt;</td><td>Start a hotfix</td></tr>
+      <tr class="note"><td colspan="2">📐 <em>main</em> ← <em>develop</em> ← <em>feature/*</em> — a clean, scalable branching model</td></tr>
+    </table>
+  </div>
+
+</div><!-- /.grid -->
+
+<div class="footer-print">Generated with ⎇ Git Cheatsheet · hermes-products · paypal.me/quisware/3</div>
+
+</body>
+</html>
